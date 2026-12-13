@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotating x, y, z axes</title>
+  <meta name="description" content="A 3D x, y, z frame under two rotations: the z axis traces an S.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M14 19V4' stroke='%2312894b' stroke-width='4'/><path d='M14 19l14 6' stroke='%23d62f3d' stroke-width='4'/><path d='M14 19L3 28' stroke='%231f5fd6' stroke-width='4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main id="stage" aria-label="3D view of the axes. Drag to look around, scroll to zoom."></main>
+
+  <aside id="panel">
+    <h1>Rotating <i class="x">x</i>, <i class="y">y</i>, <i class="z">z</i> axes</h1>
+
+    <p class="lead">Two forces act on <i class="z">z</i> at once. Both ends draw an S seen from the front, and two circles seen from above.</p>
+
+    <fieldset class="views">
+      <legend>Look from</legend>
+      <button type="button" data-view="front" aria-pressed="true">Front</button>
+      <button type="button" data-view="top" aria-pressed="false">Above</button>
+      <button type="button" data-view="angle" aria-pressed="false">3D</button>
+    </fieldset>
+
+    <label class="slider">
+      <span>Force 1: spin around the vertical</span><output id="spinOut"></output>
+      <input id="spin" type="range" min="0" max="2" step="0.05" value="0.7">
+    </label>
+    <label class="slider">
+      <span>Force 2: tip over</span><output id="tumbleOut"></output>
+      <input id="tumble" type="range" min="0" max="2" step="0.05" value="0.7">
+    </label>
+    <p id="note"></p>
+
+    <div class="actions">
+      <button type="button" id="forever" class="wide" aria-pressed="false">Perpetual motion</button>
+      <button type="button" id="play">Pause</button>
+      <button type="button" id="restart">Restart</button>
+    </div>
+
+    <fieldset class="show">
+      <legend>Show (untick to hide)</legend>
+      <div class="axis-row">
+        <label class="check"><input id="showAxisX" type="checkbox" checked> <i class="x">x</i> axis</label>
+        <label class="check"><input id="showAxisY" type="checkbox" checked> <i class="y">y</i> axis</label>
+        <label class="check"><input id="showAxisZ" type="checkbox" checked> <i class="z">z</i> axis</label>
+      </div>
+      <label class="check"><input id="showArrows" type="checkbox" checked> The two force arrows</label>
+      <label class="check"><input id="showBottom" type="checkbox" checked> Path of <i class="z">z</i>'s bottom end</label>
+      <label class="check"><input id="showXYTrails" type="checkbox"> Paths of <i class="x">x</i> and <i class="y">y</i></label>
+      <label class="check"><input id="showXY" type="checkbox"> <i class="x">x</i>–<i class="y">y</i> plane (purple)</label>
+      <label class="check"><input id="showZ" type="checkbox"> <i class="z">z</i> plane (green)</label>
+      <label class="check"><input id="showGuides" type="checkbox"> Floor grid and guide rings</label>
+    </fieldset>
+
+    <p class="tip">Tip of <i class="z">z</i>: <span id="readout"></span></p>
+    <p class="hint">Drag to look around. Scroll to zoom. Space pauses.</p>
+  </aside>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
